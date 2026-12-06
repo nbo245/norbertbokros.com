@@ -360,11 +360,55 @@
     }, { passive: true });
   }
 
+  /* ───────── email behind a human check ─────────
+     The address never appears in the HTML. It is assembled only after a
+     visitor answers a plant question, and answers faster than a human
+     could read the question are rejected. */
+  var MAIL = [110,103,49,120,100,49,106,106,116,67,119,117,104,101,117,114,113];
+  var QUESTIONS = [
+    ["Quick check: which of these grows in pods?", ["Pea", "Maize", "Sorghum"]],
+    ["Quick check: which of these is not a crop?", ["Server", "Soybean", "Clover"]],
+    ["Quick check: which of these is a cereal grain?", ["Maize", "Clover", "Cotton"]]
+  ];
+  function mailGate() {
+    var start = $("#mailStart"); if (!start) return;
+    var box = $("#mailQ"), opts = $("#mailOpts"), msg = $("#mailMsg"), shownAt = 0, tries = 0;
+    function ask() {
+      var q = QUESTIONS[Math.floor(Math.random() * QUESTIONS.length)];
+      var answer = q[1][0], choices = q[1].slice().sort(function () { return Math.random() - .5; });
+      $("#mailPrompt").textContent = q[0];
+      opts.innerHTML = "";
+      choices.forEach(function (c) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = c;
+        b.addEventListener("click", function () {
+          if (Date.now() - shownAt < 900) { msg.textContent = "Too quick. Read the question and try again."; return ask(); }
+          if (c !== answer) { tries++; msg.textContent = tries > 2 ? "Not quite. One more go." : "Not quite. Try this one."; return ask(); }
+          reveal();
+        });
+        opts.appendChild(b);
+      });
+      shownAt = Date.now();
+    }
+    function reveal() {
+      var addr = MAIL.slice().reverse().map(function (n) { return String.fromCharCode(n - 3); }).join("");
+      var gate = $("#mailGate");
+      gate.innerHTML = '<a class="mailgate__addr" href="mailto:' + addr + '"><svg class="ic"><use href="#i-mail"/></svg>' + addr + '</a>' +
+        '<button type="button" class="mailgate__copy">Copy address</button>';
+      gate.style.display = "flex"; gate.style.flexWrap = "wrap"; gate.style.alignItems = "center";
+      var cp = $(".mailgate__copy", gate);
+      cp.addEventListener("click", function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(addr).then(function () { cp.textContent = "Copied"; });
+      });
+      $("a", gate).focus();
+    }
+    start.addEventListener("click", function () { start.hidden = true; box.hidden = false; ask(); $("button", opts).focus(); });
+  }
+
   /* ───────── go ───────── */
   document.documentElement.classList.remove("no-js");
   $("#year").textContent = new Date().getFullYear();
   buildDial(); tick(); setInterval(tick, 1000);
-  spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal(); buildVine(); vineFrame();
+  mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal(); buildVine(); vineFrame();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   reveals();

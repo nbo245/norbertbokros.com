@@ -243,14 +243,15 @@
   <header class="block__head reveal">
     <p class="label"><svg class="ic"><use href="#i-sprout"/></svg> Crops</p>
     <h2>Eight species, from cereal stalks to forage legumes.</h2>
+    <p class="block__note">Now at Aarhus University: unlocking the genomic potential of diverse Nordic plant germplasm held in Nordic genebanks.</p>
   </header>
   <ul class="crops">
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-maize"/></svg><b>Maize</b><i>Zea mays</i><span>Stalk biomechanics · GWAS · genomic prediction</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-sorghum"/></svg><b>Sorghum</b><i>Sorghum bicolor</i><span>Rind chemistry · diurnal stiffness</span></li>
-    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-soybean"/></svg><b>Soybean</b><i>Glycine max</i><span>Legume · oilseed</span></li>
+    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-soybean"/></svg><b>Soybean</b><i>Glycine max</i><span>Nordic genebank germplasm</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-cotton"/></svg><b>Cotton</b><i>Gossypium hirsutum</i><span>Gene family evolution</span></li>
-    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-pea"/></svg><b>Pea</b><i>Pisum sativum</i><span>Legume · pulse</span></li>
-    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-clover"/></svg><b>Clovers</b><i>Trifolium spp.</i><span>Forage legume</span></li>
+    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-pea"/></svg><b>Pea</b><i>Pisum sativum</i><span>Nordic genebank germplasm</span></li>
+    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-clover"/></svg><b>Clovers</b><i>Trifolium spp.</i><span>Nordic genebank germplasm</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-sweetpotato"/></svg><b>Sweetpotato</b><i>Ipomoea batatas</i><span>Proteogenomics</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-switchgrass"/></svg><b>Switchgrass</b><i>Panicum virgatum</i><span>Endophyte genomes</span></li>
   </ul>
@@ -363,8 +364,8 @@
       <li class="stop stop--now">
         <span class="stop__when mono">now</span>
         <b>Aarhus University</b>
-        <span class="dim">Aarhus, Denmark</span>
-        <p>Carrying the field-to-cluster approach into Nordic crops.</p>
+        <span class="dim">Aarhus, Denmark · Bioinformatician</span>
+        <p>Unlocking the genomic potential of diverse Nordic plant germplasm held in Nordic genebanks.</p>
       </li>
     </ol>
   </div>
@@ -421,7 +422,14 @@
     <h2>Talk to me about phenotyping, lodging, or getting field data onto a cluster.</h2>
   </header>
   <ul class="contact__links reveal">
-    <li><a href="mailto:hello@norbertbokros.com"><svg class="ic"><use href="#i-mail"/></svg>hello@norbertbokros.com</a></li>
+    <li class="mailgate" id="mailGate">
+      <button type="button" class="mailgate__btn" id="mailStart"><svg class="ic"><use href="#i-mail"/></svg>Show email address</button>
+      <div class="mailgate__q" id="mailQ" hidden>
+        <p class="mono" id="mailPrompt"></p>
+        <div class="mailgate__opts" id="mailOpts" role="group"></div>
+        <p class="mailgate__msg mono" id="mailMsg" aria-live="polite"></p>
+      </div>
+    </li>
     <li><a href="https://scholar.google.com/citations?user=IqK-FnIAAAAJ&amp;hl=en"><svg class="ic"><use href="#i-book-open"/></svg>Google Scholar</a></li>
     <li><a href="https://orcid.org/0009-0004-6238-5249"><svg class="ic"><use href="#i-link"/></svg>ORCID 0009-0004-6238-5249</a></li>
   </ul>

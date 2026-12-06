@@ -559,3 +559,23 @@ main, .foot { position: relative; z-index: 1; }
 .vine .pod .sway { scale: 1.45; }
 @media (max-width: 760px) { .vine__stage { display: none; } }
 @media (max-width: 900px) { .tiles { grid-template-columns: 1fr; } }
+
+/* ───────────────── crops note + email gate ───────────────── */
+.block__note { margin: 1rem 0 0; max-width: 40rem; color: var(--muted); font-size: 1rem; }
+
+.mailgate { display: grid; gap: .7rem; }
+.mailgate__btn, .mailgate__opts button, .mailgate a.mailgate__addr {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .75rem 1.1rem; border: 1px solid var(--line-2); background: transparent;
+  font: inherit; font-family: var(--mono); font-size: .8rem; color: var(--text); cursor: pointer;
+  transition: border-color .3s, background .3s;
+}
+.mailgate__btn:hover, .mailgate__opts button:hover, .mailgate a.mailgate__addr:hover { border-color: var(--green); background: rgba(142,165,118,.08); }
+.mailgate__btn .ic, .mailgate a .ic { color: var(--green-2); font-size: 1.05rem; }
+.mailgate__q { padding: .9rem 1rem 1rem; border: 1px dashed var(--line-2); }
+.mailgate__q p { margin: 0 0 .7rem; font-size: .78rem; color: var(--muted); }
+.mailgate__opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mailgate__opts button { padding: .5rem .9rem; }
+.mailgate__msg { min-height: 1.2em; margin: .6rem 0 0 !important; color: var(--wheat) !important; }
+.mailgate__copy { padding: .5rem .8rem; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font-family: var(--mono); font-size: .7rem; cursor: pointer; }
+.mailgate__copy:hover { color: var(--text); border-color: var(--green); }
