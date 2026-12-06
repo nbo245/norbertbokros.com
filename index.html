@@ -145,9 +145,9 @@
     <h1 class="hero__name reveal">Norbert<br><b>Bokros</b></h1>
     <p class="hero__role reveal">Plant bioinformatician<span class="caret" aria-hidden="true"></span></p>
     <p class="hero__lede reveal">
-      I measure crops where they grow, break them where it counts, and model
-      them where the compute is. Ten years of turning field plots, bench rigs
-      and genomes into numbers a breeder can use.
+      <span class="verb" style="--v:0">Tuning</span>, <span class="verb" style="--v:1">tracking</span>, <span class="verb" style="--v:2">testing</span>, <span class="verb" style="--v:3">cloning</span>, <span class="verb" style="--v:4">predicting</span>, <span class="verb" style="--v:5">analyzing</span>, <span class="verb" style="--v:6">organizing</span>, <span class="verb" style="--v:7">growing</span> and <span class="verb" style="--v:8">searching</span> for the plant genetic
+      diversity breeders can build on: from genebank seed and field plots to the
+      lab bench and the compute cluster.
     </p>
     <ul class="envchips reveal" aria-label="Working environments">
       <li><svg class="ic"><use href="#i-tractor"/></svg>Field</li>
@@ -156,52 +156,49 @@
     </ul>
   </div>
 
-  <aside class="vitals panel reveal" aria-label="Live readout">
+  <aside class="vitals panel reveal" aria-label="Research timeline">
     <div class="panel__head">
-      <span class="label"><svg class="ic"><use href="#i-sun"/></svg> Photoperiod</span>
-      <span class="label dim">56.16°N 10.20°E</span>
+      <span class="label"><svg class="ic"><use href="#i-clock"/></svg> Research timeline</span>
+      <span class="label dim">2016 → now</span>
     </div>
-
-    <div class="dial">
-      <svg viewBox="0 0 260 260" class="dial__svg" role="img" aria-labelledby="dialText">
-        <g id="dialTicks" class="dial__ticks"></g>
-        <circle class="dial__orbit" cx="130" cy="130" r="118"/>
+    <div class="dial dial--tl">
+      <svg viewBox="-34 -34 328 328" class="dial__svg" role="img" aria-label="Timeline ring: Mississippi State University 2016 to 2018, University of Kentucky 2019 to 2024, Aarhus University now, with the crops worked on in each period">
+        <g id="tlTicks" class="dial__ticks"></g>
+        <circle class="dial__orbit" cx="130" cy="130" r="116"/>
         <circle class="dial__night" cx="130" cy="130" r="98"/>
-        <circle id="dialDay" class="dial__day" cx="130" cy="130" r="98" transform="rotate(90 130 130)"/>
-        <g id="dialSun" class="dial__sun"><circle r="7"/><circle class="halo" r="14"/></g>
-        <text class="dial__hr" x="130" y="22">12</text>
-        <text class="dial__hr" x="130" y="246">00</text>
-        <text class="dial__hr" x="10" y="134">06</text>
-        <text class="dial__hr" x="250" y="134">18</text>
+        <g id="tlArcs"></g>
+        <circle class="tl__comet" r="3.5"/>
+        <g id="tlNow" class="tl__now"><circle r="5"/><circle class="ring" r="10"/></g>
+        <g id="tlCrops" class="tl__crops"></g>
       </svg>
-      <div class="dial__center" id="dialText">
-        <span class="dial__big" id="dayLen">--h --m</span>
-        <span class="label">of daylight today</span>
-        <span class="dial__sub mono" id="sunTimes">↑ --:-- &nbsp; ↓ --:--</span>
+      <div class="dial__center">
+        <span class="dial__big" id="tlYears">10</span>
+        <span class="label">years in</span>
+        <span class="label">plant science</span>
       </div>
     </div>
-
-    <dl class="readout">
-      <div><dt>Local</dt><dd class="mono" id="clock2">--:--</dd></div>
-      <div><dt>Season</dt><dd id="season">—</dd></div>
-      <div><dt>Status</dt><dd><span class="beacon"></span> Active</dd></div>
-    </dl>
+    <ul class="tl__legend">
+      <li><i style="--c:var(--olive)"></i>Mississippi State <span class="mono">2016–18</span></li>
+      <li><i style="--c:var(--green)"></i>Kentucky <span class="mono">2019–24</span></li>
+      <li><i style="--c:var(--wheat)"></i>Aarhus <span class="mono">now</span></li>
+    </ul>
   </aside>
 
   <div class="tiles">
     <div class="tile panel reveal">
-    <div class="pulse pulse--tile">
       <div class="pulse__head">
-        <span class="label"><svg class="ic ic--heart"><use href="#i-heart"/></svg> Pulse</span>
-        <span class="mono"><b id="bpm">64</b> bpm</span>
+        <span class="label"><svg class="ic"><use href="#i-scan-line"/></svg> Genebank scan</span>
+        <span class="mono"><b id="scanN">0</b> accessions</span>
       </div>
-      <div class="pulse__strip">
-        <svg viewBox="0 0 300 40" preserveAspectRatio="none">
-          <path class="pulse__trace" d="M0 22 H30 l4 -3 4 3 H44 l3 4 3 -20 3 26 3 -10 H64 l6 -5 6 5 H100 H130 l4 -3 4 3 H144 l3 4 3 -20 3 26 3 -10 H164 l6 -5 6 5 H200 H230 l4 -3 4 3 H244 l3 4 3 -20 3 26 3 -10 H264 l6 -5 6 5 H300 H330 l4 -3 4 3 H344 l3 4 3 -20 3 26 3 -10 H364 l6 -5 6 5 H400"/>
-        </svg>
-      </div>
-    </div>
-
+      <svg class="scan" id="scan" viewBox="0 0 320 96" aria-hidden="true">
+        <line class="scan__belt" x1="0" y1="78" x2="128" y2="78"/>
+        <g id="scanPackets"></g>
+        <line class="scan__laser" id="scanLaser" x1="112" y1="6" x2="112" y2="80"/>
+        <path class="scan__axis" d="M160 86 H316 M160 86 V6"/>
+        <text class="viz-label" x="300" y="95">PC1</text>
+        <text class="viz-label" x="164" y="10">PC2</text>
+        <g id="scanPts"></g>
+      </svg>
     </div>
     <div class="tile panel reveal">
       <div class="pulse__head">
@@ -335,8 +332,8 @@
       </ul>
     </article>
 
-    <!-- ai (draft until confirmed) -->
-    <article class="env env--wide panel reveal" id="aiPanel" data-draft>
+    <!-- ai -->
+    <article class="env env--wide panel reveal" id="aiPanel">
       <div class="panel__head">
         <span class="label"><svg class="ic"><use href="#i-sparkles"/></svg> AI in research</span>
         <span class="label dim">with a human check at every step</span>
@@ -345,9 +342,8 @@
         <div class="term term--ai" aria-hidden="true"><pre id="aiTrace"></pre></div>
         <ul class="ai__list">
           <li><svg class="ic"><use href="#i-cpu"/></svg><div><b>Machine learning for genomic prediction</b><span>Multi-environment models of lodging resistance</span></div></li>
-          <li><svg class="ic"><use href="#i-terminal"/></svg><div><b>AI coding agents for pipelines</b><span>Drafting, refactoring and testing analysis code</span></div></li>
-          <li><svg class="ic"><use href="#i-book-open"/></svg><div><b>AI-assisted literature work</b><span>Finding, screening and summarising papers, every citation checked</span></div></li>
-          <li><svg class="ic"><use href="#i-scan-line"/></svg><div><b>Verification habits</b><span>Re-running numbers and checking AI output against primary sources</span></div></li>
+          <li><svg class="ic"><use href="#i-git-branch"/></svg><div><b>Sturdier analysis pipelines</b><span>Using AI to add tests, catch edge cases and make pipelines reproducible</span></div></li>
+          <li><svg class="ic"><use href="#i-sparkles"/></svg><div><b>Website creation</b><span>This site: designed, built and deployed with an AI collaborator</span></div></li>
         </ul>
       </div>
     </article>

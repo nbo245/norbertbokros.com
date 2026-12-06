@@ -189,12 +189,12 @@
 
   /* ───────── terminal ───────── */
   var AI_SCRIPT = [
-    ["› ", "find characterized ILK1 genes in Arabidopsis and tomato"],
-    ["", "<span class='ok'>✓</span> 4 papers · sources checked"],
-    ["› ", "draft homologue search for the cotton genome"],
-    ["", "<span class='ok'>✓</span> pipeline written · <span class='r'>reviewed by me</span>"],
-    ["› ", "rerun the stats and compare with the paper"],
-    ["", "<span class='ok'>✓</span> numbers match"]
+    ["› ", "add tests for edge cases in the GWAS pipeline"],
+    ["", "<span class='ok'>✓</span> tests pass · <span class='r'>reviewed by me</span>"],
+    ["› ", "make the genomic prediction run reproducible"],
+    ["", "<span class='ok'>✓</span> pinned environment · seeded runs"],
+    ["› ", "build and deploy my research website"],
+    ["", "<span class='ok'>✓</span> norbertbokros.com is live"]
   ];
   var SCRIPT = [
     ["$ ", "ssh nbokros@cluster"],
@@ -372,6 +372,88 @@
     })();
   }
 
+  /* ───────── research timeline ring ───────── */
+  function timeline() {
+    var arcs = $("#tlArcs"); if (!arcs) return;
+    var Y0 = 2016, d = new Date(), NOW = d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365, SPAN = 330, R = 98, CX = 130;
+    function ang(y) { return (-90 + (y - Y0) / (NOW - Y0) * SPAN) * Math.PI / 180; }
+    function pt(y, r) { var a = ang(y); return [CX + r * Math.cos(a), CX + r * Math.sin(a)]; }
+    function arc(y1, y2, r) {
+      var p1 = pt(y1, r), p2 = pt(y2, r), large = (ang(y2) - ang(y1)) > Math.PI ? 1 : 0;
+      return "M" + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + " A" + r + " " + r + " 0 " + large + " 1 " + p2[0].toFixed(2) + " " + p2[1].toFixed(2);
+    }
+    $("#tlYears").textContent = Math.floor(NOW - Y0);
+    [[2016, 2018.95, "var(--olive)"], [2019.05, 2024.6, "var(--green)"], [2024.7, NOW, "var(--wheat)"]].forEach(function (s, i) {
+      var p = el("path", { d: arc(s[0], s[1], R), class: "tl__arc" }, arcs);
+      p.style.stroke = s[2];
+      var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
+      p.style.transitionDelay = (0.3 + i * 0.55) + "s";
+      setTimeout(function () { p.style.strokeDashoffset = 0; }, 60);
+    });
+    var ticks = $("#tlTicks");
+    for (var y = Y0; y <= Math.floor(NOW); y++) {
+      var a1 = pt(y, 107), a2 = pt(y, y % 2 ? 110 : 113);
+      el("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1], class: y % 2 ? "" : "major" }, ticks);
+      if (y % 2 === 0) { var tp = pt(y, 124); var t = el("text", { x: tp[0].toFixed(1), y: (tp[1] + 3).toFixed(1), class: "dial__hr" }, ticks); t.textContent = "'" + String(y).slice(2); }
+    }
+    var np = pt(NOW, R); $("#tlNow").setAttribute("transform", "translate(" + np[0].toFixed(1) + " " + np[1].toFixed(1) + ")");
+    var comet = $(".tl__comet"); comet.style.offsetPath = 'path("' + arc(Y0, NOW, R) + '")';
+    var crops = $("#tlCrops");
+    [["cotton", 2017.4, "Cotton"], ["sweetpotato", 2018.5, "Sweetpotato"], ["switchgrass", 2019.7, "Switchgrass"], ["maize", 2021.3, "Maize"],
+     ["sorghum", 2022.9, "Sorghum"], ["soybean", 2025.0, "Soybean"], ["pea", 2025.65, "Pea"], ["clover", 2026.3, "Clovers"]].forEach(function (c, i) {
+      var q = pt(Math.min(c[1], NOW - 0.1), 145), g = el("g", { class: "tl__crop", transform: "translate(" + (q[0] - 10).toFixed(1) + " " + (q[1] - 10).toFixed(1) + ")", style: "--k:" + i }, crops);
+      el("title", {}, g).textContent = c[2];
+      el("use", { href: "#c-" + c[0], width: 20, height: 20 }, g);
+    });
+  }
+
+  /* ───────── genebank scanner → PCA ───────── */
+  function scanner() {
+    var svg = $("#scan"); if (!svg) return;
+    var packs = $("#scanPackets"), pts = $("#scanPts"), laser = $("#scanLaser"), nEl = $("#scanN");
+    var clusters = [[200, 30, "var(--green-2)"], [262, 24, "var(--wheat)"], [215, 66, "var(--olive)"], [282, 62, "var(--green)"], [244, 46, "var(--muted)"]];
+    var n = 0, MAX = 46, items = [], last = 0, gap = 800;
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+    function newPoint(instant) {
+      var c = clusters[Math.floor(Math.random() * clusters.length)];
+      var x = Math.max(166, Math.min(312, c[0] + gauss() * 14)), y = Math.max(10, Math.min(82, c[1] + gauss() * 10));
+      var dot = el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: "scan__pt" }, pts);
+      dot.style.fill = c[2];
+      if (!instant) {
+        dot.style.transform = "translate(" + (112 - x).toFixed(1) + "px," + (44 - y).toFixed(1) + "px) scale(.4)";
+        requestAnimationFrame(function () { requestAnimationFrame(function () { dot.style.transform = ""; }); });
+      }
+      n++; nEl.textContent = n;
+    }
+    if (reduce) { for (var i = 0; i < 36; i++) newPoint(true); return; }
+    function packet() {
+      var g = el("g", { class: "scan__pk" }, packs);
+      el("rect", { x: 0, y: 0, width: 24, height: 32, rx: 2 }, g);
+      el("path", { d: "M3 5 H21", class: "scan__fold" }, g);
+      var bars = "";
+      for (var b = 0; b < 9; b++) { var w = Math.random() > .5 ? 1.6 : .8; bars += "M" + (4 + b * 1.8).toFixed(1) + " 14 v13 "; }
+      el("path", { d: bars, class: "scan__code" }, g);
+      items.push({ g: g, x: -30, hit: false });
+    }
+    function frame(t) {
+      if (!document.hidden) {
+        if (t - last > gap) { last = t; packet(); }
+        for (var i = items.length - 1; i >= 0; i--) {
+          var it = items[i]; it.x += 0.85;
+          it.g.setAttribute("transform", "translate(" + it.x.toFixed(1) + " 44)");
+          if (!it.hit && it.x + 12 >= 112) {
+            it.hit = true; laser.classList.remove("on"); void laser.getBBox(); laser.classList.add("on");
+            if (n >= MAX) { pts.classList.add("fade"); setTimeout(function () { pts.innerHTML = ""; pts.classList.remove("fade"); n = 0; }, 900); }
+            else newPoint(false);
+          }
+          if (it.x > 132) { it.g.remove(); items.splice(i, 1); }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   /* ───────── panel spotlight ───────── */
   function spotlight() {
     if (reduce || !matchMedia("(hover: hover)").matches) return;
@@ -429,8 +511,8 @@
   /* ───────── go ───────── */
   document.documentElement.classList.remove("no-js");
   $("#year").textContent = new Date().getFullYear();
-  buildDial(); tick(); setInterval(tick, 1000);
-  buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); if (!$("#aiPanel").hasAttribute("data-draft")) terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
+  timeline(); scanner(); tick(); setInterval(tick, 1000);
+  buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   reveals();
