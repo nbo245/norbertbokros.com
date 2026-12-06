@@ -463,6 +463,51 @@
     }, { threshold: 0.3 }).observe(v);
   }
 
+  /* ───────── verb network ───────── */
+  var VERBS = [
+    ["Tuning", "genomic prediction models"],
+    ["Tracking", "plots, stalks and samples with QR labels"],
+    ["Testing", "stalk strength, in the field and on the bench"],
+    ["Cloning", "VIGS vectors to test gene function"],
+    ["Predicting", "crop performance from genomes and environments"],
+    ["Analyzing", "GWAS and resequencing data on the cluster"],
+    ["Organizing", "genebank accessions and their data"],
+    ["Growing", "field trials and growth-chamber experiments"],
+    ["Searching", "homologues and useful variation in diverse germplasm"]
+  ];
+  function verbNet() {
+    var box = $("#verbnet"); if (!box) return;
+    var svg = $("#verbLinks"), note = $("#verbNote"), core = $(".verbnet__core", box), nodes = [];
+    var CX = 50, CY = 32.2;
+    VERBS.forEach(function (v, i) {
+      var a = (-90 + i * 360 / VERBS.length) * Math.PI / 180;
+      var x = CX + 41 * Math.cos(a), y = CY + 26.5 * Math.sin(a);
+      var mx = (x + CX) / 2 + (CY - y) * 0.18, my = (y + CY) / 2 + (x - CX) * 0.18;
+      var d = "M" + x.toFixed(2) + " " + y.toFixed(2) + " Q" + mx.toFixed(2) + " " + my.toFixed(2) + " " + CX + " " + CY;
+      var path = el("path", { d: d }, svg);
+      var spark = el("circle", { r: .9, class: "spark" }, svg); spark.style.offsetPath = 'path("' + d + '")';
+      var b = document.createElement("span");
+      b.className = "vb"; b.style.left = x + "%"; b.style.top = (y / 62 * 100) + "%";
+      b.innerHTML = "<i style='--d:" + (-i * 0.7).toFixed(1) + "s'>" + v[0] + "</i>";
+      box.appendChild(b);
+      nodes.push({ b: b, path: path, spark: spark, v: v });
+      b.addEventListener("mouseenter", function () { hover = true; light(i); });
+      b.addEventListener("mouseleave", function () { hover = false; });
+    });
+    var cur = -1, hover = false;
+    function light(i) {
+      nodes.forEach(function (n, k) { n.b.classList.toggle("on", k === i); n.path.classList.toggle("on", k === i); });
+      var n = nodes[i]; cur = i;
+      note.innerHTML = "<b>" + n.v[0] + "</b> · " + n.v[1];
+      if (!reduce) {
+        n.spark.classList.remove("go"); void n.spark.getBBox(); n.spark.classList.add("go");
+        setTimeout(function () { core.classList.remove("hit"); void core.offsetWidth; core.classList.add("hit"); }, 1000);
+      }
+    }
+    light(0);
+    if (!reduce) setInterval(function () { if (!hover && !document.hidden) light((cur + 1) % nodes.length); }, 2600);
+  }
+
   /* ───────── panel spotlight ───────── */
   function spotlight() {
     if (reduce || !matchMedia("(hover: hover)").matches) return;
@@ -521,7 +566,7 @@
   document.documentElement.classList.remove("no-js");
   $("#year").textContent = new Date().getFullYear();
   timeline(); scanner(); tick(); setInterval(tick, 1000);
-  plantingClip(); buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
+  verbNet(); plantingClip(); buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   reveals();
