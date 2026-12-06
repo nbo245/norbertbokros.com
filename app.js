@@ -95,7 +95,8 @@
     });
     return Object.keys(set).length;
   }
-  var derived = { papers: articles.length, coauthors: coauthorCount() };
+  var M = typeof METRICS !== "undefined" ? METRICS : {};
+  var derived = { papers: articles.length, coauthors: coauthorCount(), cites_total: M.total, cites_h: M.h, cites_i10: M.i10 };
 
   /* ───────── counters ───────── */
   function runCounter(el) {
@@ -131,12 +132,25 @@
       ul.appendChild(li);
     });
   }
+  function buildCites() {
+    var panel = $("#citesPanel"); if (!panel || typeof M.total !== "number") return;
+    panel.hidden = false;
+    $("#citesSrc").textContent = (M.source || "") + (M.updated ? " · " + M.updated : "");
+    var yrs = Object.keys(M.perYear || {}).map(Number).sort(), max = 0, wrap = $("#citeBars");
+    yrs.forEach(function (y) { max = Math.max(max, M.perYear[y]); });
+    yrs.forEach(function (y) {
+      var n = M.perYear[y], d = document.createElement("div");
+      d.className = "bar" + (n ? "" : " bar--zero");
+      d.innerHTML = '<span class="bar__n">' + (n || "") + '</span><span class="bar__col" data-h="' + (max ? n / max * 100 : 0) + '%"></span><span class="bar__y">' + String(y).slice(2) + "'</span>";
+      wrap.appendChild(d);
+    });
+  }
   function growBars() { $$(".bar__col").forEach(function (c, i) { setTimeout(function () { c.style.height = c.getAttribute("data-h"); }, i * 90); }); }
 
   /* ───────── papers + filters ───────── */
   var TOPIC = {
     biomechanics: ["Biomechanics", "ruler"], genomics: ["Genomics", "cpu"], chemistry: ["Cell wall chemistry", "flask-conical"],
-    proteomics: ["Proteomics", "scan-line"], microbiome: ["Microbiome", "microscope"], methods: ["Methods", "git-branch"], data: ["Open data", "database"]
+    function: ["Gene function", "flask-conical"], proteomics: ["Proteomics", "scan-line"], microbiome: ["Microbiome", "microscope"], methods: ["Methods", "git-branch"], data: ["Open data", "database"]
   };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function buildPapers() {
@@ -144,7 +158,7 @@
     list.innerHTML = pubs.map(function (p) {
       var icon = p.type === "thesis" ? "graduation-cap" : (TOPIC[(p.topics || [])[0]] || [0, "file-text"])[1];
       var authors = esc(p.authors).replace(/Bokros(\s+[A-Z]{1,3})?/g, '<span class="me">$&</span>');
-      var title = esc(p.title) + (p.type === "thesis" ? '<span class="paper__kind">PhD thesis</span>' : "");
+      var title = esc(p.title) + (p.type === "thesis" ? '<span class="paper__kind">' + esc(p.kind || "Thesis") + "</span>" : "");
       return '<li class="paper reveal" data-topics="' + (p.topics || []).join(" ") + '">' +
         '<span class="paper__y">' + p.year + "</span>" +
         '<svg class="ic paper__ic"><use href="#i-' + icon + '"/></svg>' +
@@ -174,6 +188,14 @@
   }
 
   /* ───────── terminal ───────── */
+  var AI_SCRIPT = [
+    ["› ", "find characterized ILK1 genes in Arabidopsis and tomato"],
+    ["", "<span class='ok'>✓</span> 4 papers · sources checked"],
+    ["› ", "draft homologue search for the cotton genome"],
+    ["", "<span class='ok'>✓</span> pipeline written · <span class='r'>reviewed by me</span>"],
+    ["› ", "rerun the stats and compare with the paper"],
+    ["", "<span class='ok'>✓</span> numbers match"]
+  ];
   var SCRIPT = [
     ["$ ", "ssh nbokros@cluster"],
     ["", "<span class='ok'>Last login: lab workstation</span>"],
@@ -184,8 +206,8 @@
     ["$ ", "Rscript manhattan.R --trait stalk_strength"],
     ["", "<span class='ok'>✓</span> figures/manhattan_stalk_strength.pdf"]
   ];
-  function terminal() {
-    var pre = $("#term"); if (!pre) return;
+  function terminal(pre, SCRIPT) {
+    if (!pre) return;
     if (reduce) { pre.innerHTML = SCRIPT.map(function (l) { return (l[0] ? "<span class='p'>" + l[0] + "</span>" : "") + l[1]; }).join("\n"); return; }
     var html = "", li = 0;
     function line() {
@@ -295,7 +317,7 @@
         if (!en.isIntersecting) return;
         var t = en.target; t.classList.add("in"); io.unobserve(t);
         $$("[data-count]", t).forEach(runCounter);
-        if (t.querySelector && t.querySelector("#bars")) growBars();
+        if (t.querySelector && (t.querySelector("#bars") || t.querySelector("#citeBars"))) growBars();
       });
     }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
     $$(".reveal").forEach(function (e) { io.observe(e); });
@@ -408,7 +430,7 @@
   document.documentElement.classList.remove("no-js");
   $("#year").textContent = new Date().getFullYear();
   buildDial(); tick(); setInterval(tick, 1000);
-  mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal(); buildVine(); vineFrame();
+  buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); if (!$("#aiPanel").hasAttribute("data-draft")) terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   reveals();

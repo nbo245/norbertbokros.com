@@ -7,9 +7,9 @@
    authors any "Bokros" is highlighted automatically
    venue   journal, volume, article number
    link    DOI or publisher URL ("" for none)
-   topics  any of: biomechanics, genomics, chemistry, proteomics,
-           microbiome, methods, data
-   type    "article" (default) or "thesis"
+   topics  any of: biomechanics, genomics, function, chemistry,
+           proteomics, microbiome, methods, data
+   type    "article" (default) or "thesis" (then add kind: "PhD thesis")
    ============================================================ */
 
 const PUBLICATIONS = [
@@ -68,7 +68,8 @@ const PUBLICATIONS = [
     venue: "Doctoral dissertation, University of Kentucky",
     link: "https://doi.org/10.13023/etd.2024.346",
     topics: ["genomics", "biomechanics"],
-    type: "thesis"
+    type: "thesis",
+    kind: "PhD thesis"
   },
   {
     year: 2023,
@@ -111,6 +112,16 @@ const PUBLICATIONS = [
     topics: ["chemistry"]
   },
   {
+    year: 2018,
+    title: "Computational analysis of MAP3K kinases across plant genomes and functional characterization of a subset of MAP3Ks in nematode resistance",
+    authors: "Bokros NT",
+    venue: "MS thesis, Mississippi State University",
+    link: "https://hdl.handle.net/11668/18733",
+    topics: ["genomics", "function"],
+    type: "thesis",
+    kind: "MS thesis"
+  },
+  {
     year: 2019,
     title: "Improved draft genome sequence of Microbacterium sp. strain LKL04, a bacterial endophyte associated with switchgrass plants",
     authors: "Sahib MR, Yang P, Bokros N, Shapiro N, Woyke T, Kyrpides NC, Xia Y, DeBolt S",
@@ -124,7 +135,7 @@ const PUBLICATIONS = [
     authors: "Bokros N, Popescu SC, Popescu GV",
     venue: "BMC Bioinformatics 20, 243",
     link: "https://doi.org/10.1186/s12859-019-2624-9",
-    topics: ["genomics"]
+    topics: ["genomics", "function"]
   },
   {
     year: 2019,

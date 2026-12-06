@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norbert Bokros · Plant bioinformatician</title>
-<meta name="description" content="Norbert Bokros, PhD — plant bioinformatician at Aarhus University. Field phenotyping, lab biomechanics and HPC genomics across maize, sorghum, soybean, cotton, pea, clover and more.">
+<meta name="description" content="Norbert Bokros, PhD — plant bioinformatician at Aarhus University. Field phenotyping, lab gene-function work and HPC genomics across maize, sorghum, soybean, cotton, pea, clover and more.">
 <meta name="author" content="Norbert Bokros">
 <meta name="theme-color" content="#141a15">
 <meta property="og:type" content="profile">
@@ -249,7 +249,7 @@
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-maize"/></svg><b>Maize</b><i>Zea mays</i><span>Stalk biomechanics · GWAS · genomic prediction</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-sorghum"/></svg><b>Sorghum</b><i>Sorghum bicolor</i><span>Rind chemistry · diurnal stiffness</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-soybean"/></svg><b>Soybean</b><i>Glycine max</i><span>Nordic genebank germplasm</span></li>
-    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-cotton"/></svg><b>Cotton</b><i>Gossypium hirsutum</i><span>Gene family evolution</span></li>
+    <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-cotton"/></svg><b>Cotton</b><i>Gossypium hirsutum</i><span>Gene family evolution · VIGS gene function</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-pea"/></svg><b>Pea</b><i>Pisum sativum</i><span>Nordic genebank germplasm</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-clover"/></svg><b>Clovers</b><i>Trifolium spp.</i><span>Nordic genebank germplasm</span></li>
     <li class="crop reveal"><svg class="ic crop__ic"><use href="#c-sweetpotato"/></svg><b>Sweetpotato</b><i>Ipomoea batatas</i><span>Proteogenomics</span></li>
@@ -296,22 +296,27 @@
     <article class="env panel reveal">
       <div class="panel__head">
         <span class="label"><svg class="ic"><use href="#i-microscope"/></svg> Lab</span>
-        <span class="label dim">tissue-level</span>
+        <span class="label dim">gene function</span>
       </div>
-      <svg class="env__viz lab" viewBox="0 0 300 130" aria-hidden="true">
-        <path class="axis" d="M30 10 V110 H290"/>
-        <text class="viz-label" x="34" y="14">load</text>
-        <text class="viz-label" x="250" y="124">deflection</text>
-        <path class="grid" d="M30 85 H290 M30 60 H290 M30 35 H290"/>
-        <path id="fdCurve" class="fd" d="M30 110 L60 96 L95 74 L130 52 L158 36 Q170 30 180 34 L186 70 L200 78 L240 86 L285 92"/>
-        <circle class="fd__dot" r="3.5"/>
-        <g class="fd__peak"><line x1="170" y1="31" x2="170" y2="110"/><text class="viz-label" x="174" y="26">max load → failure</text></g>
+      <svg class="env__viz vigs" viewBox="0 0 300 130" aria-hidden="true">
+        <path class="vigs__line" d="M44 22 H262"/>
+        <circle class="vigs__run" r="3"/>
+        <g class="vigs__step" style="--i:0"><circle cx="44" cy="22" r="8"/><text class="viz-label" x="44" y="44" text-anchor="middle">At · Sl gene</text></g>
+        <g class="vigs__step" style="--i:1"><circle cx="117" cy="22" r="8"/><text class="viz-label" x="117" y="44" text-anchor="middle">Gh homologue</text></g>
+        <g class="vigs__step" style="--i:2"><circle cx="190" cy="22" r="8"/><text class="viz-label" x="190" y="44" text-anchor="middle">VIGS vector</text></g>
+        <g class="vigs__step" style="--i:3"><circle cx="262" cy="22" r="8"/><text class="viz-label" x="262" y="44" text-anchor="middle">silenced</text></g>
+        <line class="axis" x1="40" y1="114" x2="260" y2="114"/>
+        <rect class="vigs__bar" x="80" y="62" width="46" height="52"/>
+        <rect class="vigs__bar vigs__bar--kd" x="174" y="62" width="46" height="52"/>
+        <text class="viz-label" x="103" y="126" text-anchor="middle">control</text>
+        <text class="viz-label" x="197" y="126" text-anchor="middle">VIGS</text>
+        <text class="viz-label" x="232" y="92">target gene</text><text class="viz-label" x="232" y="103">expression</text>
       </svg>
       <ul class="env__list">
-        <li>Three-point bending & DMA</li>
-        <li>Cell wall chemistry: HPLC, Py-GC/MS, 2D NMR</li>
-        <li>Shotgun proteomics sample prep</li>
-        <li>Microscopy & X-ray CT</li>
+        <li>Homologue discovery from characterized Arabidopsis &amp; tomato genes</li>
+        <li>VIGS vector construction</li>
+        <li>Virus-induced gene silencing in cotton</li>
+        <li>Functional validation of <i>ILK1</i> homologues</li>
       </ul>
     </article>
 
@@ -328,6 +333,23 @@
         <li>R · Python · Bash · SLURM</li>
         <li>Finite element models of plant tissue</li>
       </ul>
+    </article>
+
+    <!-- ai (draft until confirmed) -->
+    <article class="env env--wide panel reveal" id="aiPanel" data-draft>
+      <div class="panel__head">
+        <span class="label"><svg class="ic"><use href="#i-sparkles"/></svg> AI in research</span>
+        <span class="label dim">with a human check at every step</span>
+      </div>
+      <div class="ai">
+        <div class="term term--ai" aria-hidden="true"><pre id="aiTrace"></pre></div>
+        <ul class="ai__list">
+          <li><svg class="ic"><use href="#i-cpu"/></svg><div><b>Machine learning for genomic prediction</b><span>Multi-environment models of lodging resistance</span></div></li>
+          <li><svg class="ic"><use href="#i-terminal"/></svg><div><b>AI coding agents for pipelines</b><span>Drafting, refactoring and testing analysis code</span></div></li>
+          <li><svg class="ic"><use href="#i-book-open"/></svg><div><b>AI-assisted literature work</b><span>Finding, screening and summarising papers, every citation checked</span></div></li>
+          <li><svg class="ic"><use href="#i-scan-line"/></svg><div><b>Verification habits</b><span>Re-running numbers and checking AI output against primary sources</span></div></li>
+        </ul>
+      </div>
     </article>
   </div>
 </section>
@@ -353,7 +375,7 @@
         <span class="stop__when mono">→ 2018</span>
         <b>Mississippi State University</b>
         <span class="dim">Starkville, MS · BSc Biochemistry, MS Agricultural Life Sciences</span>
-        <p>Proteomics and comparative genomics: MAP3K gene families across seven species, sweetpotato proteogenomics.</p>
+        <p>MAP3K gene families across seven plant species, and silencing <i>ILK1</i> homologues in cotton to test their role in nematode resistance. Also sweetpotato proteogenomics.</p>
       </li>
       <li class="stop">
         <span class="stop__when mono">2019 → 2024</span>
@@ -378,6 +400,17 @@
     <h2>Work that other people build on.</h2>
   </header>
   <div class="impact">
+    <div class="panel panel--cites reveal" id="citesPanel" hidden>
+      <div class="panel__head"><span class="label"><svg class="ic"><use href="#i-activity"/></svg> Citations per year</span><span class="label dim" id="citesSrc"></span></div>
+      <div class="cites">
+        <dl class="cites__nums">
+          <div><dt>Citations</dt><dd data-count="cites_total">0</dd></div>
+          <div><dt>h-index</dt><dd data-count="cites_h">0</dd></div>
+          <div><dt>i10-index</dt><dd data-count="cites_i10">0</dd></div>
+        </dl>
+        <div class="bars bars--cites" id="citeBars"></div>
+      </div>
+    </div>
     <div class="panel reveal">
       <div class="panel__head"><span class="label"><svg class="ic"><use href="#i-book-open"/></svg> Papers per year</span></div>
       <div class="bars" id="bars"></div>
@@ -443,6 +476,7 @@
 </footer>
 
 <script src="data/publications.js"></script>
+<script src="data/metrics.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
