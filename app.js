@@ -454,6 +454,15 @@
     requestAnimationFrame(frame);
   }
 
+  /* ───────── planting clip: play only when visible ───────── */
+  function plantingClip() {
+    var v = $("#plantingVid"); if (!v) return;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }, { threshold: 0.3 }).observe(v);
+  }
+
   /* ───────── panel spotlight ───────── */
   function spotlight() {
     if (reduce || !matchMedia("(hover: hover)").matches) return;
@@ -512,7 +521,7 @@
   document.documentElement.classList.remove("no-js");
   $("#year").textContent = new Date().getFullYear();
   timeline(); scanner(); tick(); setInterval(tick, 1000);
-  buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
+  plantingClip(); buildCites(); mailGate(); spotlight(); pulse(); season(); ticker(); pollen(); buildImpact(); buildPapers(); terminal($("#term"), SCRIPT); terminal($("#aiTrace"), AI_SCRIPT); buildVine(); vineFrame();
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   reveals();
