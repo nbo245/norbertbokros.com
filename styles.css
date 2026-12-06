@@ -508,7 +508,7 @@ main { padding-right: var(--vine-w); }
 
 /* ───────────────── v2: tiles, ticker, pollen ───────────────── */
 
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
 .tile { padding: 1rem 1.1rem 1.1rem; }
 .tile .pulse__head { margin-bottom: .55rem; }
 
