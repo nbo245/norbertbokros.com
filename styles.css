@@ -278,7 +278,7 @@ main { padding-right: var(--vine-w); }
 }
 
 /* crops */
-.crops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); }
+.crops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); }
 .crop {
   display: grid; gap: .15rem; align-content: start;
   padding: 1.4rem 1.2rem 1.3rem;
@@ -610,7 +610,12 @@ main, .foot { position: relative; z-index: 1; }
 .hg__step--2 { animation-name: hgstep2; }
 @keyframes hgstep { 0%, 36% { fill: var(--muted); } 40%, 50% { fill: var(--wheat); } 54%, 100% { fill: var(--muted); } }
 @keyframes hgstep2 { 0%, 48% { fill: var(--muted); } 52%, 62% { fill: var(--wheat); } 66%, 100% { fill: var(--muted); } }
-@media (prefers-reduced-motion: reduce) { .hg__dot.hg--on { fill: var(--green); } .hg__dot.hg--off { opacity: .4; stroke-dasharray: 2 2; } .hg__src { opacity: .6; } }
+.egg__bar { fill: var(--green); opacity: .85; }
+.egg__bar--kd { fill: var(--wheat); transform-box: fill-box; transform-origin: 0 50%; animation: eggs 8s ease-in-out infinite; }
+@keyframes eggs { 0%, 62% { transform: scaleX(.36); } 74%, 92% { transform: scaleX(1); } 100% { transform: scaleX(.36); } }
+.egg__up { fill: var(--wheat); opacity: 0; animation: eggup 8s ease-in-out infinite; }
+@keyframes eggup { 0%, 70% { opacity: 0; } 76%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hg__dot.hg--on { fill: var(--green); } .hg__dot.hg--off { opacity: .4; stroke-dasharray: 2 2; } .hg__src { opacity: .6; } .egg__up { opacity: 1; } }
 
 /* ───────────────── AI panel ───────────────── */
 .env--wide { grid-column: 1 / -1; }
@@ -744,3 +749,6 @@ main, .foot { position: relative; z-index: 1; }
 .stop p a { color: var(--green-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
 .route { align-items: start; }
 .route .map { position: sticky; top: 6rem; }
+
+.crops .crop:last-child { grid-column: span 2; }
+@media (max-width: 480px) { .vb { padding: .24rem .5rem; font-size: .58rem; letter-spacing: .02em; } }

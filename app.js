@@ -468,9 +468,11 @@
     ["Tuning", "genomic prediction models"],
     ["Tracking", "plots, stalks and samples with QR labels"],
     ["Testing", "stalk strength, in the field and on the bench"],
+    ["Phenotyping", "traits from field plots, stalks, NIR scans and images"],
     ["Cloning", "VIGS vectors to test gene function"],
     ["Predicting", "crop performance from genomes and environments"],
     ["Analyzing", "GWAS and resequencing data on the cluster"],
+    ["Genotyping", "genebank accessions from Illumina and Nanopore reads"],
     ["Organizing", "genebank accessions and their data"],
     ["Growing", "field trials and growth-chamber experiments"],
     ["Searching", "homologues and useful variation in diverse germplasm"]
@@ -478,10 +480,10 @@
   function verbNet() {
     var box = $("#verbnet"); if (!box) return;
     var svg = $("#verbLinks"), note = $("#verbNote"), core = $(".verbnet__core", box), nodes = [];
-    var CX = 50, CY = 32.2;
+    var CX = 50, CY = 32.2; var RX = box.clientWidth < 460 ? 37 : 41;
     VERBS.forEach(function (v, i) {
       var a = (-90 + i * 360 / VERBS.length) * Math.PI / 180;
-      var x = CX + 41 * Math.cos(a), y = CY + 26.5 * Math.sin(a);
+      var x = CX + RX * Math.cos(a), y = CY + 26.5 * Math.sin(a);
       var mx = (x + CX) / 2 + (CY - y) * 0.18, my = (y + CY) / 2 + (x - CX) * 0.18;
       var d = "M" + x.toFixed(2) + " " + y.toFixed(2) + " Q" + mx.toFixed(2) + " " + my.toFixed(2) + " " + CX + " " + CY;
       var path = el("path", { d: d }, svg);
