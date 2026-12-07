@@ -717,3 +717,11 @@ main, .foot { position: relative; z-index: 1; }
 .env__pub .ic:last-child { margin-left: auto; }
 @media (max-width: 1100px) { .counters { grid-template-columns: repeat(3, 1fr); row-gap: 1.2rem; } .counter:nth-child(3n+1) { border-left: 0; } }
 @media (max-width: 760px) { .counters { grid-template-columns: repeat(2, 1fr); } .counter { border-left: 1px solid var(--line); } .counter:nth-child(odd) { border-left: 0; } }
+
+.tl__side { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: cropin .8s ease forwards; pointer-events: stroke; cursor: help; }
+.tl__side:hover { stroke: var(--wheat); }
+.tl__legend i.thin { height: 2px; }
+.dial--tl .tl__photo { width: 46%; }
+.stop p a { color: var(--green-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
+.route { align-items: start; }
+.route .map { position: sticky; top: 6rem; }

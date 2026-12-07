@@ -375,7 +375,7 @@
   /* ───────── research timeline ring ───────── */
   function timeline() {
     var arcs = $("#tlArcs"); if (!arcs) return;
-    var Y0 = 2016, d = new Date(), NOW = d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365, SPAN = 330, R = 98, CX = 130;
+    var Y0 = 2014.75, d = new Date(), NOW = d.getFullYear() + d.getMonth() / 12 + d.getDate() / 365, SPAN = 330, R = 98, CX = 130;
     function ang(y) { return (-90 + (y - Y0) / (NOW - Y0) * SPAN) * Math.PI / 180; }
     function pt(y, r) { var a = ang(y); return [CX + r * Math.cos(a), CX + r * Math.sin(a)]; }
     function arc(y1, y2, r) {
@@ -383,15 +383,23 @@
       return "M" + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + " A" + r + " " + r + " 0 " + large + " 1 " + p2[0].toFixed(2) + " " + p2[1].toFixed(2);
     }
     $("#tlYears").textContent = Math.floor(NOW - Y0);
-    [[2016, 2018.95, "var(--olive)"], [2019.05, 2024.6, "var(--green)"], [2024.7, NOW, "var(--wheat)"]].forEach(function (s, i) {
+    [[2014.75, 2018.95, "var(--olive)"], [2019.05, 2024.6, "var(--green)"], [2024.7, NOW, "var(--wheat)"]].forEach(function (s, i) {
       var p = el("path", { d: arc(s[0], s[1], R), class: "tl__arc" }, arcs);
       p.style.stroke = s[2];
       var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
       p.style.transitionDelay = (0.3 + i * 0.55) + "s";
       setTimeout(function () { p.style.strokeDashoffset = 0; }, 60);
     });
+    // inner ring: side roles and the grant
+    [[2014.75, 2016.6, "USDA-ARS · undergraduate student assistant, aflatoxin resistance in maize"],
+     [2017.6, 2018.4, "Mississippi University for Women · adjunct faculty, introductory biology"],
+     [2022.0, 2022.9, "Sustainable Bourbon-Shrooms · funded Sustainability Challenge Grant"]].forEach(function (s, i) {
+      var p = el("path", { d: arc(s[0], s[1], 86), class: "tl__side" }, arcs);
+      el("title", {}, p).textContent = s[2];
+      p.style.animationDelay = (2 + i * 0.3) + "s";
+    });
     var ticks = $("#tlTicks");
-    for (var y = Y0; y <= Math.floor(NOW); y++) {
+    for (var y = Math.ceil(Y0); y <= Math.floor(NOW); y++) {
       var a1 = pt(y, 107), a2 = pt(y, y % 2 ? 110 : 113);
       el("line", { x1: a1[0], y1: a1[1], x2: a2[0], y2: a2[1], class: y % 2 ? "" : "major" }, ticks);
       if (y % 2 === 0) { var tp = pt(y, 124); var t = el("text", { x: tp[0].toFixed(1), y: (tp[1] + 3).toFixed(1), class: "dial__hr" }, ticks); t.textContent = "'" + String(y).slice(2); }
@@ -399,7 +407,7 @@
     var np = pt(NOW, R); $("#tlNow").setAttribute("transform", "translate(" + np[0].toFixed(1) + " " + np[1].toFixed(1) + ")");
     var comet = $(".tl__comet"); comet.style.offsetPath = 'path("' + arc(Y0, NOW, R) + '")';
     var crops = $("#tlCrops");
-    [["cotton", 2017.4, "Cotton"], ["sweetpotato", 2018.5, "Sweetpotato"], ["switchgrass", 2019.7, "Switchgrass"], ["maize", 2021.3, "Maize"],
+    [["maize", 2015.6, "Maize · aflatoxin resistance (USDA-ARS)"], ["cotton", 2017.4, "Cotton"], ["sweetpotato", 2018.5, "Sweetpotato"], ["switchgrass", 2019.7, "Switchgrass"], ["maize", 2021.3, "Maize"],
      ["sorghum", 2022.9, "Sorghum"], ["soybean", 2025.0, "Soybean"], ["pea", 2025.65, "Pea"], ["clover", 2026.3, "Clovers"]].forEach(function (c, i) {
       var q = pt(Math.min(c[1], NOW - 0.1), 145), g = el("g", { class: "tl__crop", transform: "translate(" + (q[0] - 10).toFixed(1) + " " + (q[1] - 10).toFixed(1) + ")", style: "--k:" + i }, crops);
       el("title", {}, g).textContent = c[2];
