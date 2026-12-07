@@ -14,11 +14,19 @@
 
 const PUBLICATIONS = [
   {
+    year: 2026,
+    title: "Integrin-Linked Kinases 1, 4, and 5 participate in cell wall-mediated innate immunity to leaf and root pathogens",
+    authors: "Dimlioglu G, Nejat N, Cooley EG, Srivastava H, Stevens JH, Bokros NT, Gaudin AG, Rivers O, Wubben M, Popescu SC, Popescu GV",
+    venue: "Plant Science 372, 113346",
+    link: "https://doi.org/10.1016/j.plantsci.2026.113346",
+    topics: ["function", "genomics"]
+  },
+  {
     year: 2025,
     title: "High-density phenotype data of intermediate phenotypes associated with stalk lodging resistance in maize",
     authors: "Kunduru B, Bokros NT, Tabaracci K, Kumar R, Brar MS, Stubbs CJ, Oduntan Y, DeKold J, Bishop R, Woomer J, Verges V, McDonald AG, McMahan CS, DeBolt S, Robertson DJ, Sekhon RS",
     venue: "Scientific Data 12, 1721",
-    link: "https://scholars.uky.edu/en/publications/high-density-phenotype-data-of-intermediate-phenotypes-associated/",
+    link: "https://doi.org/10.1038/s41597-025-06008-2",
     topics: ["data", "biomechanics"]
   },
   {
@@ -50,7 +58,7 @@ const PUBLICATIONS = [
     title: "Biomechanical phenotyping pipeline for stalk lodging resistance in maize",
     authors: "Tabaracci K, Bokros NT, Oduntan Y, Kunduru B, DeKold J, Mengistie E, McDonald A, Stubbs CJ, Sekhon RS, DeBolt S, Robertson DJ",
     venue: "MethodsX 12, 102562",
-    link: "https://www.sciencedirect.com/science/article/pii/S2215016124000177",
+    link: "https://doi.org/10.1016/j.mex.2024.102562",
     topics: ["methods", "biomechanics"]
   },
   {
@@ -108,7 +116,7 @@ const PUBLICATIONS = [
     title: "Evaluation of cell wall chemistry of Della and its mutant sweet sorghum stalks",
     authors: "Mengistie E, Alayat AM, Sotoudehnia F, Bokros N, DeBolt S, McDonald AG",
     venue: "Journal of Agricultural and Food Chemistry 70, 1689–1703",
-    link: "https://par.nsf.gov/servlets/purl/10322016",
+    link: "https://doi.org/10.1021/acs.jafc.1c07176",
     topics: ["chemistry"]
   },
   {
@@ -120,6 +128,22 @@ const PUBLICATIONS = [
     topics: ["genomics", "function"],
     type: "thesis",
     kind: "MS thesis"
+  },
+  {
+    year: 2021,
+    title: "Genome sequence resource of Bacillus sp. RRD69, a beneficial bacterial endophyte isolated from switchgrass plants",
+    authors: "Zhao Z, Bokros N, DeBolt S, Yang P, Xia Y",
+    venue: "Molecular Plant-Microbe Interactions 34(11), 1320–1323",
+    link: "https://doi.org/10.1094/MPMI-08-20-0222-A",
+    topics: ["microbiome", "genomics"]
+  },
+  {
+    year: 2020,
+    title: "Methods for optimization of protein extraction and proteogenomic mapping in sweet potato",
+    authors: "Al-Mohanna T, Bokros NT, Ahsan N, Popescu GV, Popescu SC",
+    venue: "Methods in Molecular Biology 2139, 309–324",
+    link: "https://doi.org/10.1007/978-1-0716-0528-8_23",
+    topics: ["proteomics", "methods"]
   },
   {
     year: 2019,
