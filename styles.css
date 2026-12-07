@@ -278,7 +278,7 @@ main { padding-right: var(--vine-w); }
 }
 
 /* crops */
-.crops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); }
+.crops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); border: 1px solid var(--line); }
 .crop {
   display: grid; gap: .15rem; align-content: start;
   padding: 1.4rem 1.2rem 1.3rem;
@@ -591,6 +591,27 @@ main, .foot { position: relative; z-index: 1; }
 .vigs__bar--kd { fill: var(--wheat); transform-box: fill-box; transform-origin: 50% 100%; animation: knock 6s ease-in-out infinite; }
 @keyframes knock { 0%, 40% { transform: scaleY(1); } 62%, 92% { transform: scaleY(.24); } 100% { transform: scaleY(1); } }
 
+/* gene → homeologs (lab panel) */
+.hg__src { fill: var(--wheat); animation: hgsrc 8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hgsrc { 0% { transform: scale(1); opacity: 1; } 8% { transform: scale(1.25); } 14% { transform: scale(.8); opacity: .4; } 90% { transform: scale(.8); opacity: .4; } 100% { transform: scale(1); opacity: 1; } }
+.hg__link { fill: none; stroke: var(--line-2); stroke-dasharray: 2 4; }
+.hg { animation: hgsplit 8s cubic-bezier(.5,0,.2,1) infinite; animation-delay: calc(var(--k) * 40ms); }
+@keyframes hgsplit { 0%, 11% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 14% { opacity: 1; } 34%, 92% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+.hg__dot { fill: var(--bg-2); stroke: var(--green); stroke-width: 1.4; }
+.hg__dot.hg--on { animation: hgon 8s ease-in-out infinite; }
+.hg__dot.hg--off { animation: hgoff 8s ease-in-out infinite; }
+@keyframes hgon { 0%, 58% { fill: var(--bg-2); } 64%, 100% { fill: var(--green); } }
+@keyframes hgoff { 0%, 58% { opacity: 1; stroke-dasharray: none; } 64%, 100% { opacity: .4; stroke-dasharray: 2 2; } }
+.hg__key.hg--on { fill: var(--green); }
+.hg__key.hg--off { fill: none; stroke: var(--green); stroke-dasharray: 2 2; opacity: .6; }
+.hg__sweep { fill: var(--wheat); opacity: 0; transform-box: fill-box; transform-origin: 50% 0; animation: hgsweep 8s ease-in-out infinite; }
+@keyframes hgsweep { 0%, 38% { opacity: 0; transform: scaleY(0); } 40% { opacity: .14; } 58% { opacity: .14; transform: scaleY(1); } 64%, 100% { opacity: 0; transform: scaleY(1); } }
+.hg__step { animation: hgstep 8s ease-in-out infinite; }
+.hg__step--2 { animation-name: hgstep2; }
+@keyframes hgstep { 0%, 36% { fill: var(--muted); } 40%, 50% { fill: var(--wheat); } 54%, 100% { fill: var(--muted); } }
+@keyframes hgstep2 { 0%, 48% { fill: var(--muted); } 52%, 62% { fill: var(--wheat); } 66%, 100% { fill: var(--muted); } }
+@media (prefers-reduced-motion: reduce) { .hg__dot.hg--on { fill: var(--green); } .hg__dot.hg--off { opacity: .4; stroke-dasharray: 2 2; } .hg__src { opacity: .6; } }
+
 /* ───────────────── AI panel ───────────────── */
 .env--wide { grid-column: 1 / -1; }
 [data-draft] { display: none !important; }
@@ -718,8 +739,6 @@ main, .foot { position: relative; z-index: 1; }
 @media (max-width: 1100px) { .counters { grid-template-columns: repeat(3, 1fr); row-gap: 1.2rem; } .counter:nth-child(3n+1) { border-left: 0; } }
 @media (max-width: 760px) { .counters { grid-template-columns: repeat(2, 1fr); } .counter { border-left: 1px solid var(--line); } .counter:nth-child(odd) { border-left: 0; } }
 
-.tl__side { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; opacity: 0; animation: cropin .8s ease forwards; pointer-events: stroke; cursor: help; }
-.tl__side:hover { stroke: var(--wheat); }
 .tl__legend i.thin { height: 2px; }
 .dial--tl .tl__photo { width: 46%; }
 .stop p a { color: var(--green-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }

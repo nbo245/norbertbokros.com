@@ -382,21 +382,13 @@
       var p1 = pt(y1, r), p2 = pt(y2, r), large = (ang(y2) - ang(y1)) > Math.PI ? 1 : 0;
       return "M" + p1[0].toFixed(2) + " " + p1[1].toFixed(2) + " A" + r + " " + r + " 0 " + large + " 1 " + p2[0].toFixed(2) + " " + p2[1].toFixed(2);
     }
-    $("#tlYears").textContent = Math.floor(NOW - Y0);
+    $("#tlYears").textContent = Math.floor(NOW - Y0) + "+";
     [[2014.75, 2018.95, "var(--olive)"], [2019.05, 2024.6, "var(--green)"], [2024.7, NOW, "var(--wheat)"]].forEach(function (s, i) {
       var p = el("path", { d: arc(s[0], s[1], R), class: "tl__arc" }, arcs);
       p.style.stroke = s[2];
       var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = reduce ? 0 : len;
       p.style.transitionDelay = (0.3 + i * 0.55) + "s";
       setTimeout(function () { p.style.strokeDashoffset = 0; }, 60);
-    });
-    // inner ring: side roles and the grant
-    [[2014.75, 2016.6, "USDA-ARS · undergraduate student assistant, aflatoxin resistance in maize"],
-     [2017.6, 2018.4, "Mississippi University for Women · adjunct faculty, introductory biology"],
-     [2022.0, 2022.9, "Sustainable Bourbon-Shrooms · funded Sustainability Challenge Grant"]].forEach(function (s, i) {
-      var p = el("path", { d: arc(s[0], s[1], 86), class: "tl__side" }, arcs);
-      el("title", {}, p).textContent = s[2];
-      p.style.animationDelay = (2 + i * 0.3) + "s";
     });
     var ticks = $("#tlTicks");
     for (var y = Math.ceil(Y0); y <= Math.floor(NOW); y++) {
