@@ -102,11 +102,11 @@
   function runCounter(el) {
     var key = el.getAttribute("data-count");
     var target = derived[key] != null ? derived[key] : +key;
-    if (reduce) { el.textContent = target; return; }
-    var t0 = performance.now(), dur = 1400 + target * 8;
+    if (reduce) { el.textContent = target.toLocaleString("en-US"); return; }
+    var t0 = performance.now(), dur = Math.min(2600, 1400 + target * 8);
     (function step(now) {
       var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(target * e);
+      el.textContent = Math.round(target * e).toLocaleString("en-US");
       if (k < 1) requestAnimationFrame(step);
     })(t0);
   }
